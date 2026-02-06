@@ -1,3 +1,8 @@
+;; org-linkify.el
+
+(require 'org)
+(require 'url-parse)
+
 (defun org-linkify-dwim ()
   "Insert an Org-mode link intelligently.
 When called on a region containing text and a URL, create a link with
