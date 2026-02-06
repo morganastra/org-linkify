@@ -5,7 +5,7 @@
 (require 'org)
 (require 'url-parse)
 
-(load-file "org-linkify-dwim.el")
+(load-file "org-linkify.el")
 
 (ert-deftest test-org-linkify-dwim-extract-url ()
   "Test URL extraction from text."
@@ -76,26 +76,22 @@
                    "file.tar.gz"))
   (should (string= (org-linkify-dwim--last-path-element
                     "file:///home/user/document.pdf")
-                   "document.pdf"))
-                                        ; Ignore fragment
+                   "document.pdf")))
+
+(ert-deftest test-org-linkify-dwim-last-path-element-strip ()
+  "Strip query params and fragments from last path element"
   (should (string= (org-linkify-dwim--last-path-element
                     "https://example.com/path#fragment")
-                   "path")))
-
-(ert-deftest test-org-linkify-dwim-last-path-element-query-strip ()
-  ;; TODO query stripping not implemented yet
-  :expected-result :failed
+                   "path"))
   (should (string= (org-linkify-dwim--last-path-element
                     "https://example.com/path?query=param")
                    "path")))
 
 (ert-deftest test-org-linkify-dwim-mailto ()
-  "Test extraction of description from mailto"
-  ;; TODO mailto handling not implemented correctly
-  :expected-result :failed
+  "Test extraction of email address as description from mailto"
   (should (string= (org-linkify-dwim--last-path-element
                     "mailto:user@example.com")
-                   "mailto:user@example.com")))
+                   "user@example.com")))
 
 (defmacro with-org-test-buffer (&rest body)
   "Create a temporary Org buffer and execute BODY."
@@ -284,9 +280,3 @@
   (ert "test-org-linkify-dwim-"))
 
 (provide 'test-org-linkify)
-
-;; To run tests:
-;; M-x eval-buffer
-;; M-x run-org-linkify-tests
-;; or
-;; M-x ert-run-tests-interactively

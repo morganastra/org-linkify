@@ -72,9 +72,13 @@ Also handles quoted strings by removing the quotes."
   "Extract last non-empty path element from URL.
 If no path element found, return the URL itself."
   (let* ((parsed-url (url-generic-parse-url url))
-         (path (url-filename parsed-url)))
+         (path (url-filename parsed-url))
+         (scheme (url-type parsed-url)))
     (if (and path (> (length path) 0))
-        (let ((elements (split-string path "/" t)))
+        (let* ((cleaned-path (if (string-match "[?#]" path)
+                                 (substring path 0 (match-beginning 0))
+                               path))
+               (elements (split-string cleaned-path "/" t)))
           (if elements
               (car (last elements))
             url))
