@@ -20,11 +20,10 @@ Select the URL in this line "https://example.com/path/to/document.pdf", invoking
 
 *** How it works
 
+- Uses either the active region or the current line as input
 - Call on text including a URL → Creates link [URL][Selected text]
 - Call on just a URL → Uses last path element as description
 - Call on text without URL → Prompts for URL
-- Handles quoted text descriptions
-- Treats the current line as input if run without an active region
 
 ** Installation
 

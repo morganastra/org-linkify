@@ -26,7 +26,9 @@
 
 ;;; Commentary:
 
-;; A package that allows inserting Org-mode links intelligently.
+;; Insert Org-mode links intelligently.
+
+;; Bind to a key and invoke on some text you would like to linkify
 ;; When called on a region containing text and a URL, creates a link with
 ;; the text as description and the URL as target.
 ;; When called on text without a URL, prompts for a URL.
