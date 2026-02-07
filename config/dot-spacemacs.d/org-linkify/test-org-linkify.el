@@ -1,11 +1,40 @@
-;; test-org-linkify.el
+;; test-org-linkify.el --- Intelligently create Org-mode links from text and URLs -*- lexical-binding: t -*-
+
+;; Copyright (C) 2023-2026 Morgan Astra
+
+;; Author: Morgan Astra <morganastra@proton.me>
+
+;; Version: 1.0.0
+;; Homepage: https://github.com/morganastra/org-linkify
+;; Package-Requires: ((emacs "25.1") (org "9.0"))
+;; Keywords: org-mode, links, convenience
+
+;; This file is not part of GNU Emacs.
+
+;; This program is free software; you can redistribute it and/or modify
+;; it under the terms of the GNU General Public License as published by
+;; the Free Software Foundation, either version 3 of the License, or
+;; (at your option) any later version.
+
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+;; GNU General Public License for more details.
+
+;; You should have received a copy of the GNU General Public License
+;; along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+;;; Commentary:
+
 ;; ERT tests for org-linkify-dwim functionality
+
+;;; Code:
 
 (require 'ert)
 (require 'org)
 (require 'url-parse)
 
-(load-file "org-linkify.el")
+(load-file "./org-linkify.el")
 
 (ert-deftest test-org-linkify-dwim-extract-url ()
   "Test URL extraction from text."
@@ -43,7 +72,7 @@
                    "Quoted Title"))
   (should (string= (org-linkify-dwim--remove-url
                     "Text before http://site.org text after" "http://site.org")
-                   "Text before  text after"))
+                   "Text before text after"))
   (should (string= (org-linkify-dwim--remove-url
                     "https://example.com" "https://example.com")
                    ""))
@@ -198,7 +227,7 @@
      (activate-mark)
      (org-linkify-dwim))
    (should (string= (buffer-string)
-                    "First line\n[[https://example.com][Second line with  URL]]\nThird line\n"))))
+                    "First line\n[[https://example.com][Second line with URL]]\nThird line\n"))))
 
 (ert-deftest test-org-linkify-dwim-integration-region-multiline ()
   "Test main function with multiline region containing URL and text."
@@ -224,7 +253,7 @@
    (insert "Some text https://example.com more text\n")
    (goto-char 15) ; Position in middle of text
    (org-linkify-dwim)
-   (should (= (point) 46))
+   (should (= (point) 45))
    (should (looking-at "$"))))
 
 (ert-deftest test-org-linkify-dwim-integration-multiple-urls ()
@@ -233,10 +262,9 @@
    (insert "Text http://first.org and https://second.com\n")
    (goto-char (point-min))
    (org-linkify-dwim)
-   ;; TODO current functionality leaves an awkward double space.
-   ;; Is there a way to clean that up without creating unintended issues?
+   ;; Multiple spaces are now normalized to single space
    (should (string= (buffer-string)
-                    "[[http://first.org][Text  and https://second.com]]\n"))))
+                    "[[http://first.org][Text and https://second.com]]\n"))))
 
 (ert-deftest test-org-linkify-dwim-integration-https-url ()
   "Test with HTTPS URL."
@@ -280,3 +308,5 @@
   (ert "test-org-linkify-dwim-"))
 
 (provide 'test-org-linkify)
+
+;;; test-org-linkify.el ends here

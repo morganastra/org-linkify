@@ -1,0 +1,56 @@
+* org-linkify
+
+Insert Org-mode links intelligently.
+
+** What it does
+
+Turn under-organized text containing URLs into nice org-mode links like magic!
+
+Invoke =org-linkify-dwim= on the following line:
+
+"Example website https://example.com"
+
+It turns into:
+
+[[https://example.com][Example website]]
+
+Select the URL in this line "https://example.com/path/to/document.pdf", invoking it will create:
+
+[[https://example.com/path/to/document.pdf][document.pdf]]
+
+*** How it works
+
+- Call on text including a URL → Creates link [URL][Selected text]
+- Call on just a URL → Uses last path element as description
+- Call on text without URL → Prompts for URL
+- Handles quoted text descriptions
+- Treats the current line as input if run without an active region
+
+** Installation
+
+Clone to a directory in your =load-path=, then add to your init file:
+
+: (require 'org-linkify)
+
+** Usage
+
+The main function is =org-linkify-dwim= (Do What I Mean). The recommended way to configure this is using =with-eval-after-load= to ensure org-mode is loaded first:
+
+#+BEGIN_SRC emacs-lisp
+  (with-eval-after-load 'org
+    (define-key org-mode-map (kbd "C-c M-L") 'org-linkify-dwim))
+#+END_SRC
+
+Or if you happen use [[https://github.com/syl20bnr/spacemacs][Spacemacs]] :)
+
+#+BEGIN_SRC emacs-lisp
+  (with-eval-after-load 'org
+    (spacemacs/set-leader-keys-for-major-mode 'org-mode
+      "l" 'org-linkify-dwim))
+#+END_SRC
+
+Then just use it wherever you have text that needs to be linkified!
+
+** License
+
+GPLv3.0
